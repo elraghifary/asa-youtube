@@ -19,9 +19,9 @@ Design decisions: `docs/asa-youtube-design.md`.
 
 ```sh
 echo 'PARENT_PASSWORD=change-me' > .env.local
-npm install
-npm run dev
-node --experimental-strip-types scripts/check.ts   # link parser + next-video order
+bun install
+bun dev
+bun scripts/check.ts                              # link parser + next-video order
 ```
 
 ## Deploy

@@ -1,0 +1,221 @@
+@import 'tailwindcss';
+
+/* A phone held sideways (the fullscreen player). Tablets and desktops are taller than 500px. */
+@custom-variant phone-landscape (@media (orientation: landscape) and (max-height: 500px));
+/* A computer with a mouse: YouTube desktop controls (bottom bar, click to play/pause). */
+@custom-variant desktop (@media (hover: hover) and (pointer: fine));
+/* A phone held upright (the player is a small strip at the top). */
+@custom-variant phone-portrait (@media (orientation: portrait) and (max-width: 767px));
+/* Opened from the Home Screen icon (no browser bars). */
+@custom-variant standalone (@media (display-mode: standalone));
+/* Dark mode: <html data-theme="dark">, set by the script in layout.tsx and the navbar button. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* Dark mode swaps the palette instead of adding dark: classes everywhere: white and the neutral greys are turned
+   around (YouTube's dark colours) for everything inside <body>. <html> keeps the light values, saved below, so the
+   video player, which is dark in both modes, can take them back. */
+:root {
+  --light-white: var(--color-white);
+  --light-50: var(--color-neutral-50);
+  --light-100: var(--color-neutral-100);
+  --light-200: var(--color-neutral-200);
+  --light-300: var(--color-neutral-300);
+  --light-400: var(--color-neutral-400);
+  --light-500: var(--color-neutral-500);
+  --light-600: var(--color-neutral-600);
+  --light-700: var(--color-neutral-700);
+  --light-800: var(--color-neutral-800);
+  --light-900: var(--color-neutral-900);
+  --light-950: var(--color-neutral-950);
+}
+[data-theme='dark'] {
+  color-scheme: dark;
+  background: #0f0f0f;
+}
+[data-theme='dark'] body {
+  --color-white: #0f0f0f;
+  --color-neutral-50: #181818;
+  --color-neutral-100: #272727;
+  --color-neutral-200: #3f3f3f;
+  --color-neutral-300: #4d4d4d;
+  --color-neutral-400: #717171;
+  --color-neutral-500: #8a8a8a;
+  --color-neutral-600: #aaaaaa;
+  --color-neutral-700: #c4c4c4;
+  --color-neutral-800: #e0e0e0;
+  --color-neutral-900: #f1f1f1;
+  --color-neutral-950: #ffffff;
+  background: #0f0f0f;
+  color: #f1f1f1;
+}
+[data-theme='dark'] .asa-player {
+  --color-white: var(--light-white);
+  --color-neutral-50: var(--light-50);
+  --color-neutral-100: var(--light-100);
+  --color-neutral-200: var(--light-200);
+  --color-neutral-300: var(--light-300);
+  --color-neutral-400: var(--light-400);
+  --color-neutral-500: var(--light-500);
+  --color-neutral-600: var(--light-600);
+  --color-neutral-700: var(--light-700);
+  --color-neutral-800: var(--light-800);
+  --color-neutral-900: var(--light-900);
+  --color-neutral-950: var(--light-950);
+  color: #fff;
+}
+[data-theme='dark'] :focus-visible {
+  outline-color: #f1f1f1;
+}
+
+@keyframes asa-sheet-up {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+body {
+  background: #fff;
+  color: #0f0f0f;
+  font-family: var(--font-roboto), Roboto, Arial, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@layer base {
+  a[href],
+  button:not(:disabled),
+  summary,
+  select,
+  label[for],
+  input[type='checkbox'],
+  input[type='range'] {
+    cursor: pointer;
+  }
+  :disabled {
+    cursor: not-allowed;
+  }
+  :focus-visible {
+    outline: 2px solid #0f0f0f;
+    outline-offset: 2px;
+  }
+}
+
+/* Phone turned sideways on the watch page: the player fills the screen, nothing else shows.
+   CSS, not the Fullscreen API, because iPhone Safari cannot make a div fullscreen. */
+.asa-safe {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.asa-safe > * {
+  pointer-events: auto;
+}
+/* The controls layer itself lets taps through to the video; only its buttons catch them, and not while faded out. */
+.asa-safe > .asa-controls {
+  pointer-events: none;
+}
+.asa-controls > * {
+  pointer-events: auto;
+}
+.asa-controls[inert] > * {
+  pointer-events: none;
+}
+
+/* Watch page on a phone held upright, opened from the Home Screen: no navbar, the video starts at the top like the
+   YouTube app (just below the status bar / notch). In Safari itself the navbar stays: Safari puts the page under the
+   status bar and blurs it unless something is pinned at the top, which smudged the top of the video. */
+@media (orientation: portrait) and (max-width: 767px) and (display-mode: standalone) {
+  html.asa-watching header {
+    display: none;
+  }
+  html.asa-watching main {
+    /* Below the status bar, plus 24px clear of the blur iPhone puts along the top edge. */
+    padding-top: calc(env(safe-area-inset-top) + 24px);
+  }
+}
+/* Player covering the whole screen without the Fullscreen API: a phone turned sideways, or the full-screen button
+   on iPhone (see "fill" in Player.tsx). */
+.asa-fill .asa-safe {
+  /* Keep controls clear of the rounded corners, the notch or Dynamic Island, and the home bar, plus a little breathing room. */
+  inset: max(env(safe-area-inset-top), 8px) max(env(safe-area-inset-right), 16px) max(env(safe-area-inset-bottom), 8px)
+    max(env(safe-area-inset-left), 16px);
+}
+.asa-fill .asa-drawer {
+  padding: max(env(safe-area-inset-top), 8px) max(env(safe-area-inset-right), 16px)
+    max(env(safe-area-inset-bottom), 8px) max(env(safe-area-inset-left), 16px);
+}
+html.asa-filled body {
+  overflow: hidden;
+}
+html.asa-filled,
+html.asa-filled body {
+  background: #000;
+}
+html.asa-filled header {
+  display: none;
+}
+.asa-player.asa-fill {
+  position: fixed;
+  inset: 0; /* the visible screen, edge to edge (100vw/100dvh can disagree with it on iPhone) */
+  z-index: 50;
+  width: auto;
+  height: auto;
+  max-height: none;
+  aspect-ratio: auto;
+  overflow: hidden;
+  border-radius: 0;
+  container-type: size; /* lets the video size itself from the player's real box (cqw/cqh) */
+}
+/* Keep the YouTube frame exactly 16:9 and centred (black bars), otherwise YouTube's iPhone player zooms the picture
+   to fill it and crops it. The page behind is black too, so
+   the strip a browser keeps beside the Dynamic Island is black instead of white. */
+.asa-fill .asa-video {
+  inset: 0;
+  margin: auto;
+  width: min(100cqw, 100cqh * 16 / 9);
+  height: min(100cqh, 100cqw * 9 / 16);
+}
+/* Upright phone in full screen: the player turns 90° clockwise to look sideways (see "turned" in Player.tsx).
+   Its left edge is now at the top of the screen (notch) and its right edge at the bottom (home bar). */
+.asa-player.asa-fill.asa-turn {
+  inset: auto;
+  top: 50%;
+  left: 50%;
+  width: 100dvh;
+  height: 100dvw;
+  translate: -50% -50%;
+  rotate: 90deg;
+}
+.asa-turn .asa-safe {
+  inset: 8px max(env(safe-area-inset-bottom), 16px) 8px max(env(safe-area-inset-top), 16px);
+}
+/* Turning into that view: spin from upright and grow, like the YouTube app's rotation. */
+@keyframes asa-turn-in {
+  from {
+    rotate: 0deg;
+    scale: 0.46;
+  }
+}
+.asa-player.asa-turn {
+  animation: asa-turn-in 350ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .asa-player.asa-turn {
+    animation: none;
+  }
+}
+/* Leaving it: start from where the turned view was (sideways, screen-sized, centred) and spin back into place. */
+@keyframes asa-turn-out {
+  from {
+    rotate: 90deg;
+    scale: 2.17; /* screen height / width */
+    translate: 0 calc(50dvh - 50% - env(safe-area-inset-top));
+  }
+}
+.asa-player.asa-unturn {
+  animation: asa-turn-out 350ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .asa-player.asa-unturn {
+    animation: none;
+  }
+}

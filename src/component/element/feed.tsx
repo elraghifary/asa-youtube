@@ -9,7 +9,7 @@ import { VideoCard } from '@/component/element/video-card'
 
 type Chip = { id: string; title: string }
 
-/** First page comes from the server; the next 10 are fetched whenever the bottom comes near. */
+/** First page comes from the server; the next page is fetched whenever the bottom comes near. */
 export default function Feed({
   initial,
   total: initialTotal,
@@ -156,6 +156,8 @@ export default function Feed({
         {cards.map(c => (
           <VideoCard key={c.v.id} v={c.v} avatar={c.avatar} />
         ))}
+        {/* Next page on its way: placeholder cards continue the same grid, so no row is left half empty. */}
+        {!done && !failed && <SkeletonCards count={3} />}
       </div>
       {!cards.length && !loading && (
         <p className="p-6 text-center text-neutral-600">No videos from these channels yet.</p>
@@ -171,16 +173,7 @@ export default function Feed({
                 Load More
               </button>
             </div>
-          ) : (
-            // Next page on its way: placeholder cards continue the grid.
-            <div
-              aria-busy="true"
-              aria-label="Loading more videos"
-              className="grid gap-x-4 sm:grid-cols-2 sm:px-4 lg:grid-cols-3"
-            >
-              <SkeletonCards count={3} />
-            </div>
-          )}
+          ) : null}
         </div>
       )}
     </>

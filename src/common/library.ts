@@ -44,7 +44,7 @@ export const listsOf = (lib: Library) => lib.items.filter(i => i.type !== 'video
 export type Card = { v: Video; avatar?: { src?: string; href?: string } }
 /** channel: one channel's page. only: home feed limited to these allowlist ids (empty = everything). seed: home feed shuffled with this seed. */
 export type Scope = { channel?: string; only?: string[]; seed?: number }
-export const PAGE = 10
+export const PAGE = 12 // fills whole rows at 1, 2 and 3 columns
 
 /** Cards for the home feed or one allowlisted channel's page; [] for anything not on the list. */
 export function cardsOf(lib: Library, { channel, only = [], seed }: Scope): Card[] {

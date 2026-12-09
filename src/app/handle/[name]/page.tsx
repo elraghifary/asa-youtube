@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { Suspense } from 'react'
 import LinkGate from '@/component/element/link-gate'
 
-export const metadata: Metadata = { title: 'Channel', robots: { index: false } }
+export const metadata: Metadata = { title: 'Channel' }
 
 // youtube.com/@name with youtube.com swapped for this site. /@name is rewritten here by proxy.ts
 // (a folder named "@…" would be a Next.js parallel-route slot).

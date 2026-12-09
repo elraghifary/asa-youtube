@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { Suspense } from 'react'
 import LinkGate from '@/component/element/link-gate'
 
-export const metadata: Metadata = { title: 'Channel', robots: { index: false } }
+export const metadata: Metadata = { title: 'Channel' }
 
 // Old-style youtube.com/user/name channel link with youtube.com swapped for this site.
 async function Gate({ params }: { params: Promise<{ name: string }> }) {

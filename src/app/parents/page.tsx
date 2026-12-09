@@ -4,7 +4,7 @@ import { Suspense } from 'react'
 import { byType, readAllowlist } from '@/common/store'
 import AllowedList from '@/app/parents/component/allowed-list'
 
-export const metadata: Metadata = { title: 'Dashboard', robots: { index: false } }
+export const metadata: Metadata = { title: 'Dashboard' }
 
 async function List() {
   await connection()

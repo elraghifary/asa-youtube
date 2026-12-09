@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { Suspense } from 'react'
 import LinkGate from '@/component/element/link-gate'
 
-export const metadata: Metadata = { title: 'Watch', robots: { index: false } }
+export const metadata: Metadata = { title: 'Watch' }
 
 // youtube.com/watch?v=ID with youtube.com swapped for this site (other params like &t= are ignored).
 async function Gate({ searchParams }: { searchParams: Promise<{ v?: string | string[] }> }) {

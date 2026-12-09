@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { Suspense } from 'react'
 import LoginForm from '@/app/parents/login/component/login-form'
 
-export const metadata: Metadata = { title: 'Parents', robots: { index: false } }
+export const metadata: Metadata = { title: 'Parents' }
 
 // Where to go after logging in, e.g. back to "/watch?v=…" to allow that video.
 async function Form({ searchParams }: { searchParams: Promise<{ next?: string | string[] }> }) {

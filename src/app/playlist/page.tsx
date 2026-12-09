@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { Suspense } from 'react'
 import LinkGate from '@/component/element/link-gate'
 
-export const metadata: Metadata = { title: 'Playlist', robots: { index: false } }
+export const metadata: Metadata = { title: 'Playlist' }
 
 // youtube.com/playlist?list=ID with youtube.com swapped for this site.
 async function Gate({ searchParams }: { searchParams: Promise<{ list?: string | string[] }> }) {

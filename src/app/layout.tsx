@@ -9,6 +9,8 @@ const roboto = Roboto({ subsets: ['latin'], weight: ['400', '500', '700'], displ
 
 export const metadata: Metadata = {
   title: { default: 'Asa YouTube', template: '%s · Asa YouTube' },
+  // Private family app: keep every page out of Google and other search engines (robots.ts blocks crawling too).
+  robots: { index: false, follow: false },
   description: 'Asa YouTube: only the videos you choose.',
   applicationName: 'Asa YouTube',
   appleWebApp: { capable: true, title: 'Asa YouTube', statusBarStyle: 'default' }

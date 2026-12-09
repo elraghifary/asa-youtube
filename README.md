@@ -11,14 +11,14 @@ Design decisions: `docs/asa-youtube-design.md`.
 
 | Variable | Required | What it does |
 | --- | --- | --- |
-| `ADMIN_PASSWORD` | yes | Password for `/parents`. Use a long one. |
+| `PARENT_PASSWORD` | yes | Password for `/parents`. Use a long one. |
 | `BLOB_READ_WRITE_TOKEN` | on Vercel | Set automatically when a Vercel Blob store is connected. Without it the list is saved to `.data/allowlist.json` (local dev only). |
 | `YOUTUBE_API_KEY` | no | YouTube Data API v3 key. Without it each channel shows only its newest 15 videos (RSS feed). |
 
 ## Run locally
 
 ```sh
-echo 'ADMIN_PASSWORD=change-me' > .env.local
+echo 'PARENT_PASSWORD=change-me' > .env.local
 npm install
 npm run dev
 node --experimental-strip-types scripts/check.ts   # link parser + next-video order
@@ -29,7 +29,7 @@ node --experimental-strip-types scripts/check.ts   # link parser + next-video or
 ```sh
 vercel link
 vercel blob create-store asa-allowlist --access private   # connects to the linked project and sets the Blob env vars
-vercel env add ADMIN_PASSWORD production
+vercel env add PARENT_PASSWORD production
 vercel env add YOUTUBE_API_KEY production   # optional
 vercel --prod
 ```

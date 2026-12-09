@@ -1,12 +1,12 @@
 # Asa YouTube — desain
 
-Asa adalah aplikasi mirip YouTube untuk iPhone yang hanya menampilkan channel dan link video yang sudah diset di **daftar izin**. Isinya satu app Next.js di Vercel dengan dua bagian. **Player** (`/`) dipasang di iPhone sebagai PWA (Safari → Add to Home Screen): beranda berupa feed video terbaru, halaman channel, dan **pemutar terkunci** yang tidak bisa dipakai untuk pindah video. **Dashboard** (`/admin`, dilindungi password) dipakai untuk mengelola daftar izin seperti to-do list. Daftar izin disimpan sebagai satu file JSON di Vercel Blob, dan daftar video channel diambil lewat YouTube Data API v3 di server dengan cache. Tidak ada deploy ulang untuk perubahan daftar, tidak ada install ulang di iPhone, dan API key tidak pernah sampai ke HP.
+Asa adalah aplikasi mirip YouTube untuk iPhone yang hanya menampilkan channel dan link video yang sudah diset di **daftar izin**. Isinya satu app Next.js di Vercel dengan dua bagian. **Player** (`/`) dipasang di iPhone sebagai PWA (Safari → Add to Home Screen): beranda berupa feed video terbaru, halaman channel, dan **pemutar terkunci** yang tidak bisa dipakai untuk pindah video. **Dashboard** (`/parents`, dilindungi password) dipakai untuk mengelola daftar izin seperti to-do list. Daftar izin disimpan sebagai satu file JSON di Vercel Blob, dan daftar video channel diambil lewat YouTube Data API v3 di server dengan cache. Tidak ada deploy ulang untuk perubahan daftar, tidak ada install ulang di iPhone, dan API key tidak pernah sampai ke HP.
 
 ## Terms
 
 - **daftar izin**: File berisi channel dan link video yang boleh tampil; semua list, suggestion, dan next video hanya diambil dari sini. *Avoid:* whitelist, playlist, database.
 - **pemutar terkunci**: Layar putar video yang tidak bisa dipakai untuk pindah ke video lain; hanya kontrol yang diizinkan yang aktif. *Avoid:* kiosk, player mode.
-- **dashboard**: Halaman web di Vercel (`/admin`) untuk menambah/menghapus/mengatur channel dan link video di daftar izin, seperti to-do list. *Avoid:* admin panel, CMS.
+- **dashboard**: Halaman web di Vercel (`/parents`) untuk menambah/menghapus/mengatur channel dan link video di daftar izin, seperti to-do list. *Avoid:* admin panel, CMS.
 - **player**: PWA di iPhone yang hanya untuk menonton: beranda, halaman channel, dan pemutar terkunci. *Avoid:* app utama, client.
 
 ## Why
@@ -65,11 +65,11 @@ Pelaksanaan (diubah oleh keputusan dashboard): pengambilan berjalan di API route
 - B kalah: berlebihan untuk satu daftar yang diedit satu orang.
 - C kalah: setiap perubahan menunggu deploy (~1 menit) dan butuh token GitHub.
 
-### 5. Perlindungan dashboard: satu app, `/admin` dengan password
+### 5. Perlindungan dashboard: satu app, `/parents` dengan password
 
 | Opsi | UX | Correctness | Risk | Cost |
 |---|---|---|---|---|
-| **A. Satu app Next.js; `/admin` dikunci satu password (env var), dicek di server** | **good** | **good** | **mixed** | **good** |
+| **A. Satu app Next.js; `/parents` dikunci satu password (env var), dicek di server** | **good** | **good** | **mixed** | **good** |
 | B. Dua project Vercel; dashboard pakai Vercel Deployment Protection | mixed | good | good | good |
 | C. Tanpa pengaman, URL rahasia | good | poor | poor | good |
 
